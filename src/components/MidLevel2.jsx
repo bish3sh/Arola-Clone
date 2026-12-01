@@ -16,14 +16,18 @@ const MidLevel = () => {
   const cloudBackRef = useRef(null);
   const cloudFrontRef = useRef(null);
   const nextLayerRef = useRef(null);
+  const hiddenLayerRef = useRef(null);
 
   useGSAP(
     () => {
+      // Hidden section starts invisible
+      gsap.set(hiddenLayerRef.current, { opacity: 0 });
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: wrapperRef.current,
           start: 'top top',
-          end: '+=250%',
+          end: '+=400%',
           scrub: 0.7,
           pin: true,
           anticipatePin: 1,
@@ -32,12 +36,14 @@ const MidLevel = () => {
 
       // Phase 1: clouds lift away (white gradient stays)
       tl.to(
-        cloudBackRef.current, { 
-            yPercent: -70, 
-            xPercent: -8, 
-            opacity: 0, 
-            ease: 'none', 
-            duration: 1 },
+        cloudBackRef.current,
+        {
+          yPercent: -70,
+          xPercent: -8,
+          opacity: 0,
+          ease: 'none',
+          duration: 1,
+        },
         0
       );
       tl.to(
@@ -46,12 +52,26 @@ const MidLevel = () => {
         0
       );
 
-      // Phase 2: bushes image slides up over the video page
+      // Phase 2: bushes image slides up over the video page (ends at 2.2)
       tl.fromTo(
         nextLayerRef.current,
         { yPercent: 100 },
         { yPercent: 0, ease: 'none', duration: 1.2 },
         1
+      );
+
+      // Phase 3: bushes now cover the whole page -> hidden section becomes visible
+      tl.to(
+        hiddenLayerRef.current,
+        { opacity: 1, ease: 'none', duration: 0.05 },
+        2.2
+      );
+
+      // Phase 4: bushes slide back down, revealing the hidden section
+      tl.to(
+        nextLayerRef.current,
+        { yPercent: 100, ease: 'none', duration: 1.2 },
+        2.6
       );
     },
     { scope: wrapperRef }
@@ -64,7 +84,6 @@ const MidLevel = () => {
     >
       {/* Layer 1: Video page (stays in place) */}
       <section className="absolute inset-0 z-10 bg-white">
-        {/* Video at natural size, anchored to the bottom, never cropped */}
         <video
           src="/videos/waterfall-4.mp4"
           autoPlay
@@ -83,7 +102,7 @@ const MidLevel = () => {
           src="/images/home/cloud4.webp"
           alt=""
           style={featherMask}
-          className="pointer-events-none absolute top-[20%] left-[-10%] z-20 h-auto w-[75%] scale-110 object-contain opacity-80 blur-[6px]"
+          className="pointer-events-none absolute top-[20%] left-[-10%] z-20 h-auto w-[75%] scale-110 object-contain opacity-80 blur-6px"
         />
         <img
           ref={cloudFrontRef}
@@ -103,7 +122,38 @@ const MidLevel = () => {
         </div>
       </section>
 
-      {/* Layer 2: Bushes image sliding up from the bottom */}
+      {/* Layer 2: Hidden section (opacity 0 until bushes cover the page) */}
+      <section
+        ref={hiddenLayerRef}
+        className="absolute inset-0 z-30 h-full w-full opacity-0"
+      >
+        <img
+          src="/images/home/bottle-bg.webp"
+          alt=""
+          className="absolute inset-0 h-full w-full object-contain object-center bg-white"
+        />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-between">
+          <div className="relative h-full w-1/2">
+            <img
+              src="/images/home/banner-tree-left.webp"
+              alt=""
+              className="h-full w-full object-cover object-left brightness-95"
+            />
+            <div className="absolute inset-0 bg-linear-to-r from-black/95 to-transparent" />
+          </div>
+
+          <div className="relative h-full w-1/2">
+            <img
+              src="/images/home/banner-tree-right.webp"
+              alt=""
+              className="h-full w-full object-cover object-right brightness-95"
+            />
+            <div className="absolute inset-0 bg-linear-to-l from-black/95 to-transparent" />
+          </div>
+        </div>
+      </section>
+
+      {/* Layer 3: Bushes image sliding up, then back down */}
       <section
         ref={nextLayerRef}
         className="absolute inset-x-0 bottom-0 z-40 w-full will-change-transform"
