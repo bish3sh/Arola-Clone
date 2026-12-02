@@ -6,6 +6,8 @@ import MidLevel2 from './components/MidLevel2'
 import Hand from './components/Hand'
 import Benefits from './components/Benefits'
 import BlueSpring from './components/BlueSpring'
+import PeakFlow from './components/PeakFlow'
+import NatureSip from './components/NatureSip'
 
 
 const App = () => {
@@ -15,7 +17,9 @@ const App = () => {
       <Hero />
       {/* <MidLevel /> */}
       <MidLevel2 />
-      {/* <BlueSpring /> */}
+      <BlueSpring />
+      <PeakFlow />
+      <NatureSip />
       {/* <Hand /> */}
       {/* <Benefits /> */}
     </div>

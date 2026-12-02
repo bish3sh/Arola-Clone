@@ -14,40 +14,57 @@ const bushes = [
 
 const BlueSpring = () => {
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-white">
+    <section className="relative h-screen w-full overflow-hidden bg-black">
       <img
-        src="/images/home/bottle-bg.webp"
+        src="/images/home/negazirana-rock.webp"
         alt=""
-        className="absolute inset-0 h-full w-full bg-white object-contain object-center"
+        className="h-auto w-56 object-contain sm:w-72 md:w-180 translate-x-100 translate-y-40 "
       />
 
+      {/* Centered waterfall */}
+      <div className="pointer-events-none absolute inset-0 z-5 flex items-center justify-center pb-58">
+        <img
+          src="/images/home/negazirana-waterfall.gif"
+          alt="waterfall"
+          className="h-auto w-20 translate-x-1 translate-y-36 object-contain sm:w-24 md:w-102"
+        />
+      </div>
+
+      {/* Centered Bottle */}
+      <div className="pointer-events-none absolute inset-0 z-6 flex items-center justify-center pb-58">
+        <img
+          src="/images/product/blue-spring-bottle/blue-spring-bottle-front.webp"
+          alt="bottle"
+          className="h-auto w-20 translate-x-2 translate-y-50 object-contain sm:w-24 md:w-150"
+        />
+      </div>
+
+      <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center pb-58">
+        <img
+          src="/images/home/lijana.webp"
+          alt="bottle"
+          className="h-auto w-20 translate-x-60 -translate-y-20 object-contain sm:w-24 md:w-35"
+        />
+      </div>
+
       {/* Trees left and right */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-between">
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-between z-10">
         <div className="relative h-full w-1/2">
           <img
             src="/images/home/banner-tree-left.webp"
             alt=""
-            className="h-full w-full object-cover object-left brightness-95"
+            className="h-full w-full object-cover object-left brightness-95 -translate-x-10"
           />
-          <div className="absolute inset-0 bg-linear-to-r from-black/95 to-transparent" />
         </div>
 
         <div className="relative h-full w-1/2">
           <img
             src="/images/home/banner-tree-right.webp"
             alt=""
-            className="h-full w-full object-cover object-right brightness-95"
+            className="h-full w-full object-cover object-right brightness-95 translate-x-10"
           />
+          
         </div>
-      </div>
-
-      {/* Centered AROLA Logo inside the bottle cutout */}
-      <div className="pointer-events-none absolute inset-0 z-5 flex items-center justify-center pb-58">
-        <img
-          src="/lightLogo.png"
-          alt="Arola"
-          className="h-auto w-20 translate-x-2.5 object-contain sm:w-24 md:w-24"
-        />
       </div>
 
       {/* Bottom bush row: overlapping, full width, grounded at the base */}

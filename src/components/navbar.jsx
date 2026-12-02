@@ -32,7 +32,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-30 w-full bg-white transition-transform duration-300 ease-in-out ${
+      className={`sticky top-0 z-40 w-full bg-white transition-transform duration-300 ease-in-out ${
         isVisible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
