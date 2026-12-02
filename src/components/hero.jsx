@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Hero() {
   return (
     <div>
-        {/* <Draft1 /> */}
+        <Draft1 />
         <Hero1 />
         <Hero2 />
         <Hero3 />
